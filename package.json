@@ -1,0 +1,39 @@
+{
+  "name": "@asfa-xen/asfaos",
+  "version": "1.0.0",
+  "description": "Installer desktop VNC Debian Bookworm berbasis PRoot, Openbox, dan TigerVNC untuk panel hosting Linux tanpa root host.",
+  "license": "MIT",
+  "author": "asfa.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Asfa-xen/asfaos.git"
+  },
+  "homepage": "https://github.com/Asfa-xen/asfaos#readme",
+  "bugs": {
+    "url": "https://github.com/Asfa-xen/asfaos/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "bin": {
+    "asfaos": "bin/asfaos.js"
+  },
+  "files": [
+    "asfaos.sh",
+    "bin/asfaos.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "check": "node --check bin/asfaos.js && bash -n asfaos.sh"
+  }
+}
