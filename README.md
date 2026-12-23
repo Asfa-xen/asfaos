@@ -130,6 +130,47 @@ Ganti `nama-paket` dengan nama paket Debian yang ingin dipasang.
 - Installer mengunduh proot dari `proot.gitlab.io`, rootfs Debian Bookworm Slim dari repository `debuerreotype/docker-debian-artifacts` di GitHub, dan source xwinwrap dari `ujjwal96/xwinwrap` di GitHub. Paket desktop lainnya diunduh melalui repositori APT Debian. Tinjau sumber-sumber tersebut sebelum menjalankan installer.
 - Jangan unggah `.vncpass`, `.asfaos.conf`, file `.env`, token, atau kredensial lain ke repository publik.
 
+
+## Instalasi melalui GitHub Packages (npm)
+
+Paket npm AsfaOS tersedia dengan nama `@asfa-xen/asfaos` pada GitHub Packages. Paket ini adalah pembungkus CLI untuk menjalankan installer Bash yang sama; paket npm tidak menggantikan Debian, PRoot, TigerVNC, atau komponen desktop yang diunduh installer.
+
+Persyaratan tambahan: Node.js dan npm, selain kebutuhan Linux x86_64, koneksi internet, dan ruang disk beberapa GB di atas.
+
+### Autentikasi npm
+
+GitHub Packages memerlukan autentikasi untuk mengunduh paket. Buat Personal Access Token (classic) dengan izin `read:packages` (dan akses ke akun/repository yang sesuai), lalu simpan token secara lokal. Jangan masukkan token ke repository atau membagikannya.
+
+Tambahkan konfigurasi registry untuk scope AsfaOS di `~/.npmrc`:
+
+```ini
+@asfa-xen:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=TOKEN_GITHUB_ANDA
+```
+
+Ganti `TOKEN_GITHUB_ANDA` di komputer sendiri dengan token milikmu. Jangan commit atau mengunggah file `.npmrc`.
+
+### Instalasi dan menjalankan
+
+```bash
+npm install -g @asfa-xen/asfaos
+asfaos
+```
+
+Untuk membuka pengaturan installer:
+
+```bash
+asfaos setup
+```
+
+Perintah CLI meneruskan argumen ke `bash asfaos.sh`. Jalankan di Linux x86_64 pada folder kerja panel tempat AsfaOS akan dipasang.
+
+### Publikasi paket
+
+Workflow GitHub Actions di `.github/workflows/publish-npm.yml` menerbitkan paket ke GitHub Packages saat GitHub Release dipublikasikan, atau saat workflow dijalankan manual. Workflow menggunakan `GITHUB_TOKEN` bawaan Actions dengan izin `packages: write`; tidak perlu menyimpan PAT sebagai secret.
+
+Setelah publikasi pertama, buka halaman paket di GitHub Packages dan ubah visibilitasnya menjadi **Public** bila paket ingin diunduh publik. Pastikan izin akses paket ditautkan ke repository ini. Nama paket berscope harus tetap lowercase: `@asfa-xen/asfaos`.
+
 ## Lisensi
 
 Skrip installer dan konfigurasi AsfaOS dalam repository ini dilisensikan di bawah MIT. Lisensi repository ini **tidak** memberikan lisensi atas Debian, PRoot, xwinwrap, TigerVNC, aplikasi desktop, paket Debian, atau software pihak ketiga lainnya; komponen tersebut tetap mengikuti lisensi masing-masing.
