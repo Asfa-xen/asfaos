@@ -1,0 +1,9 @@
+.vncpass
+.asfaos.conf
+.env
+proot
+rootfs/
+backup-*/
+core.*
+*.log
+.asfaos-installed
